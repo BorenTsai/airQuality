@@ -1,0 +1,12 @@
+geopy==2.4.1
+matplotlib==3.10.7
+openmeteo-requests==1.7.4
+pandas==2.3.3
+pyarrow==22.0.0
+pylance==0.39.0
+requests==2.32.5
+requests-cache==1.2.1
+retry-requests==2.0.0
+scikit-learn==1.7.2
+tenacity==9.1.2
+xgboost==3.1.1

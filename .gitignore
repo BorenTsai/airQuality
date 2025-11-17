@@ -1,0 +1,8 @@
+# Env vars
+.env*
+
+# misc
+.DS_Store
+*.pem
+
+__pycache__
