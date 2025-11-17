@@ -1,0 +1,54 @@
+name: air-quality-daily
+
+on:
+  schedule:
+    - cron: "11 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  schedule_pipelines:
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      contents: write
+
+    steps:
+      - name: checkout repo content
+        uses: actions/checkout@v5
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: ".python-version"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: install python packages
+        run: uv sync
+
+      - name: execute python workflows from bash script
+        env:
+          AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
+        run: |
+          uv run python -m pipelines.upsert --country usa --city fl_tampa --street usf
+          uv run python -m pipelines.inference --country usa --city fl_tampa --street usf
+
+      - name: github pages publish
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Refresh datasets and refresh air quality dashboard"
+          commit_options: "--no-verify --signoff"
+
+          file_pattern: "datasets/* *pm25_prediction.png"
+
+          repository: .
+
+          skip_dirty_check: true
+
+          skip_fetch: true
+
+          skip_checkout: true
+
+          push_options: "--force"
